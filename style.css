@@ -1,0 +1,233 @@
+* {
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    margin: 0;
+    color: #e5e5e5;
+    background: #000;
+    overflow-x: hidden;
+}
+
+/* ЭФФЕКТ СКАН-ЛИНИЙ (CRT) */
+.scanlines {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        rgba(18, 16, 16, 0) 50%, 
+        rgba(0, 0, 0, 0.15) 50%
+    ), linear-gradient(
+        90deg, 
+        rgba(255, 0, 0, 0.03), 
+        rgba(0, 255, 0, 0.01), 
+        rgba(0, 0, 255, 0.03)
+    );
+    background-size: 100% 3px, 3px 100%;
+    z-index: 20;
+    pointer-events: none;
+}
+
+/* ВИНЬЕТКА */
+.vignette {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, transparent 40%, rgba(0,0,0,0.8) 120%);
+    z-index: 21;
+    pointer-events: none;
+}
+
+/* СКРОЛЛБАР */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #000; }
+::-webkit-scrollbar-thumb { background: #222; border-radius: 10px; }
+
+/* ПЕПЕЛ */
+#ashCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* ИНТРО */
+.intro-content {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 1s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ФОН (ОРИГИНАЛ) */
+body::before {
+    content: "∀̸   ∀̸   ∀̸   ∀̸   ∀̸";
+    position: fixed;
+    inset: -50%;
+    font-size: 100px;
+    color: rgba(255,255,255,0.02);
+    transform: rotate(-20deg);
+    pointer-events: none;
+    z-index: 0;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at center, rgba(0,0,0,0.4), rgba(0,0,0,0.95)),
+        url("symbol.jpg") center/contain no-repeat;
+    animation: breathe 18s ease-in-out infinite;
+    filter: grayscale(100%) contrast(120%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes breathe {
+    0% { transform: scale(1); opacity: 0.9; }
+    50% { transform: scale(1.08); opacity: 1; }
+    100% { transform: scale(1); opacity: 0.9; }
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 50px 20px;
+    position: relative;
+    z-index: 5;
+}
+
+.logo {
+    text-align: center;
+    letter-spacing: 8px;
+    font-size: 44px;
+    margin-bottom: 60px;
+    color: #fff;
+    text-shadow: 0 0 15px rgba(255,255,255,0.1);
+}
+
+.admins {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-bottom: 100px;
+}
+
+.admin {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: #0f0f0f;
+    border: 2px solid #222;
+    text-decoration: none;
+    color: inherit;
+    transition: 0.4s;
+    position: relative;
+    z-index: 25; /* Чтобы можно было кликнуть сквозь эффекты */
+}
+
+.admin:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 0 40px rgba(255,255,255,0.1);
+}
+
+.admin img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    filter: grayscale(100%);
+    transition: 0.3s;
+    object-fit: cover;
+}
+
+.admin:hover img { filter: grayscale(0%); }
+
+.admin-info {
+    position: absolute;
+    bottom: -95px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 180px;
+    background: rgba(0,0,0,0.9);
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 14px;
+    opacity: 0;
+    transition: 0.3s;
+    pointer-events: none;
+}
+
+.admin:hover .admin-info { opacity: 1; }
+
+.rules {
+    background: rgba(5,5,5,0.85);
+    border: 1px solid #222;
+    border-radius: 14px;
+    padding: 35px;
+    line-height: 1.7;
+    box-shadow: 0 0 60px rgba(0,0,0,0.9);
+}
+
+.rules h2 { text-align: center; letter-spacing: 3px; margin-bottom: 25px; }
+.rules p { color: #ccc; }
+.rules li { margin-bottom: 10px; }
+
+.warning {
+    margin-top: 25px;
+    border-top: 1px solid #222;
+    padding-top: 15px;
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+@media (max-width: 768px) {
+    .logo { font-size: 28px; }
+    .admin { width: 90px; height: 90px; }
+}
+
+@media (max-width: 480px) {
+    .admins { flex-direction: column; align-items: center; gap: 20px; }
+    .admin-info { position: static; transform: none; opacity: 0; display: none; margin-top: 10px; }
+    .admin.active-mobile { height: auto; border-radius: 15px; width: 180px; border-color: #444; }
+    .admin.active-mobile img { width: 80px; height: 80px; margin: 10px auto; display: block; filter: grayscale(0%); }
+    .admin.active-mobile .admin-info { opacity: 1; display: block; width: 100%; }
+}
+/* Стиль для мистического глаза */
+.mystic-eye {
+    position: absolute;
+    width: 30px; /* Размер глаза */
+    height: 30px;
+    pointer-events: none; /* Чтобы не мешал кликать */
+    opacity: 0;
+    filter: grayscale(100%) brightness(0.8);
+    transition: opacity 1s ease-in-out;
+    z-index: 10;
+}
+
+@keyframes eye-blink {
+    0% { opacity: 0; transform: scale(0.5); }
+    20% { opacity: 0.6; transform: scale(1); }
+    80% { opacity: 0.6; transform: scale(1); }
+    100% { opacity: 0; transform: scale(0.5); }
+}
+
+.eye-active {
+    animation: eye-blink 3s forwards;
+}
+
+
+
